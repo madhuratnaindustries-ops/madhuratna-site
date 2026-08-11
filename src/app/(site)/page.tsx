@@ -8,20 +8,32 @@ import { DeliveryRoadmap } from "@/components/home/DeliveryRoadmap";
 import { WarehousingHighlight } from "@/components/home/WarehousingHighlight";
 import { WhyPartner } from "@/components/home/WhyPartner";
 import { ContactCta } from "@/components/home/ContactCta";
+import { getSiteSettings } from "@/lib/firebase/settings";
+import { getSiteImages } from "@/lib/firebase/site-images";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const [settings, images] = await Promise.all([
+    getSiteSettings(),
+    getSiteImages(),
+  ]);
+
   return (
     <>
-      <Hero />
+      <Hero settings={settings} image={images["home-hero"]} />
       <CapabilityGrid />
-      <PebHighlight />
-      <PebSpecs />
+      <PebHighlight image={images["home-peb-highlight"]} />
+      <PebSpecs image={images["home-peb-specs"]} />
       <MaterialsSolutions />
-      <ExecutionStats />
+      <ExecutionStats settings={settings} />
       <DeliveryRoadmap />
-      <WarehousingHighlight />
-      <WhyPartner />
-      <ContactCta />
+      <WarehousingHighlight
+        settings={settings}
+        image={images["home-warehousing"]}
+      />
+      <WhyPartner settings={settings} />
+      <ContactCta settings={settings} />
     </>
   );
 }

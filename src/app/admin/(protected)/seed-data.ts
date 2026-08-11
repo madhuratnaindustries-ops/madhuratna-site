@@ -1,24 +1,6 @@
-export type Project = {
-  slug: string;
-  title: string;
-  category: string;
-  location: string;
-  year: string;
-  area: string;
-  summary: string;
-  description: string[];
-  highlights: string[];
-  coverImage: string;
-  gallery: string[];
-};
-
-/**
- * Real project engagements. Cover/gallery photos are placeholder stock
- * imagery until actual site photos are provided — swap the `coverImage`
- * and `gallery` URLs per project once available. Pricing and contract
- * value details are intentionally excluded from this public showcase.
- */
-export const projects: Project[] = [
+// One-time fixture for the "Import demo projects" button — mirrors the
+// original hardcoded projects so they can be pulled into Firestore.
+export const demoProjects = [
   {
     slug: "ramco-cement-plant-maksi",
     title: "RAMCO Cement Plant — PEB Structure Erection",
@@ -38,8 +20,6 @@ export const projects: Project[] = [
       "Structural strengthening & replacement of existing members",
       "Two-coat whitewash painting and repainting of existing columns, trusses & purlins",
     ],
-    coverImage:
-      "https://images.unsplash.com/photo-1527335988388-b40ee248d80c?q=80&w=1600&auto=format&fit=crop",
     gallery: [
       "https://images.unsplash.com/photo-1527335988388-b40ee248d80c?q=80&w=1600&auto=format&fit=crop",
       "https://plus.unsplash.com/premium_photo-1664298712153-a43bda3f7362?q=80&w=1600&auto=format&fit=crop",
@@ -66,8 +46,6 @@ export const projects: Project[] = [
       "Dedicated skilled & unskilled manpower deployment with on-site supervision",
       "Full compliance with client safety norms & site instructions",
     ],
-    coverImage:
-      "https://plus.unsplash.com/premium_photo-1664298712153-a43bda3f7362?q=80&w=1600&auto=format&fit=crop",
     gallery: [
       "https://plus.unsplash.com/premium_photo-1664298712153-a43bda3f7362?q=80&w=1600&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1600&auto=format&fit=crop",
@@ -94,8 +72,6 @@ export const projects: Project[] = [
       "Full compliance with safety standards and client site requirements",
       "Proper housekeeping maintained throughout execution",
     ],
-    coverImage:
-      "https://plus.unsplash.com/premium_photo-1677172320488-aff30afc0b86?q=80&w=1600&auto=format&fit=crop",
     gallery: [
       "https://plus.unsplash.com/premium_photo-1677172320488-aff30afc0b86?q=80&w=1600&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1600&auto=format&fit=crop",
@@ -104,7 +80,3 @@ export const projects: Project[] = [
     ],
   },
 ];
-
-export function getProjectBySlug(slug: string) {
-  return projects.find((project) => project.slug === slug);
-}

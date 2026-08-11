@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { pebSpecs } from "@/data/capabilities";
 
-export function PebSpecs() {
+export function PebSpecs({ image }: { image: string }) {
   return (
     <section className="bg-white py-24">
       <Container className="grid items-center gap-14 lg:grid-cols-2">
@@ -40,9 +40,10 @@ export function PebSpecs() {
         >
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
             <Image
-              src="https://images.unsplash.com/photo-1527335988388-b40ee248d80c?q=80&w=1400&auto=format&fit=crop"
+              src={image}
               alt="Pre-engineered steel building frame structure"
               fill
+              unoptimized
               className="object-cover transition-transform duration-700 hover:scale-105"
             />
           </div>

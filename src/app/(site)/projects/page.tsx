@@ -3,7 +3,9 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/layout/PageHero";
 import { ProjectCard } from "@/components/projects/ProjectCard";
-import { projects } from "@/data/projects";
+import { getProjects } from "@/lib/firebase/projects";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -11,7 +13,9 @@ export const metadata: Metadata = {
     "Explore completed PEB, structural fabrication, and warehousing projects delivered by Madhu Ratna Industries across Nagpur and Maharashtra.",
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await getProjects();
+
   return (
     <>
       <PageHero
@@ -22,13 +26,19 @@ export default function ProjectsPage() {
 
       <section className="py-24">
         <Container>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project, index) => (
-              <Reveal key={project.slug} delay={index * 0.08}>
-                <ProjectCard project={project} />
-              </Reveal>
-            ))}
-          </div>
+          {projects.length === 0 ? (
+            <p className="text-center text-slate-500">
+              Projects coming soon.
+            </p>
+          ) : (
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {projects.map((project, index) => (
+                <Reveal key={project.slug} delay={index * 0.08}>
+                  <ProjectCard project={project} />
+                </Reveal>
+              ))}
+            </div>
+          )}
         </Container>
       </section>
     </>

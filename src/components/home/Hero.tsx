@@ -6,22 +6,29 @@ import { ArrowRight, ShieldCheck, Timer } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Counter } from "@/components/ui/Counter";
-import { company } from "@/data/company";
+import type { SiteSettings } from "@/lib/firebase/types";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   show: { opacity: 1, y: 0 },
 };
 
-export function Hero() {
+export function Hero({
+  settings: company,
+  image,
+}: {
+  settings: SiteSettings;
+  image: string;
+}) {
   return (
     <section className="relative overflow-hidden bg-slate-950">
       <div className="absolute inset-0">
         <Image
-          src="https://plus.unsplash.com/premium_photo-1664298712153-a43bda3f7362?q=80&w=2400&auto=format&fit=crop"
+          src={image}
           alt="Pre-engineered steel building under construction"
           fill
           priority
+          unoptimized
           className="object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/50" />

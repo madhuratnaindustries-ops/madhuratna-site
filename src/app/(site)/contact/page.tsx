@@ -4,7 +4,9 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/layout/PageHero";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { company, emailHref, whatsappHref } from "@/data/company";
+import { emailHref, getSiteSettings, whatsappHref } from "@/lib/firebase/settings";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -12,7 +14,9 @@ export const metadata: Metadata = {
     "Get in touch with Madhu Ratna Industries for PEB, structural fabrication, material supply, or warehousing leasing enquiries in Nagpur, Maharashtra.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const company = await getSiteSettings();
+
   return (
     <>
       <PageHero
@@ -66,7 +70,7 @@ export default function ContactPage() {
                     Email Address
                   </p>
                   <a
-                    href={emailHref}
+                    href={emailHref(company)}
                     className="mt-1 block text-sm text-slate-600 hover:text-orange-600"
                   >
                     {company.email}
@@ -85,7 +89,7 @@ export default function ContactPage() {
             </ul>
 
             <a
-              href={whatsappHref}
+              href={whatsappHref(company)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-green-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-green-600/20 transition-all hover:-translate-y-0.5 hover:bg-green-700"
@@ -101,14 +105,14 @@ export default function ContactPage() {
             className="rounded-3xl border border-slate-100 bg-slate-50 p-8 shadow-sm"
           >
             <h2 className="font-display text-2xl font-bold text-slate-900">
-              Send an Enquiry
+              Request a Quotation
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              Fill in the form and it will open a pre-filled email to our
-              team via your email app.
+              Fill in the form below and our team will get back to you with a
+              quotation shortly.
             </p>
             <div className="mt-6">
-              <ContactForm />
+              <ContactForm phone={company.phones[0]} />
             </div>
           </Reveal>
         </Container>

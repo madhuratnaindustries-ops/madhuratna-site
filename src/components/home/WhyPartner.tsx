@@ -6,11 +6,11 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { whyPartner } from "@/data/capabilities";
-import { company } from "@/data/company";
+import type { SiteSettings } from "@/lib/firebase/types";
 
 const icons = [Handshake, Clock, LayoutGrid, Award];
 
-export function WhyPartner() {
+export function WhyPartner({ settings: company }: { settings: SiteSettings }) {
   return (
     <section className="bg-white py-24">
       <Container>

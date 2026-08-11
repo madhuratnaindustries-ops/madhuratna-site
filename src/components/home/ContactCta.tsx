@@ -2,9 +2,10 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { company, emailHref } from "@/data/company";
+import { emailHref } from "@/lib/firebase/settings";
+import type { SiteSettings } from "@/lib/firebase/types";
 
-export function ContactCta() {
+export function ContactCta({ settings: company }: { settings: SiteSettings }) {
   return (
     <section className="bg-orange-600 py-20">
       <Reveal>
@@ -25,7 +26,7 @@ export function ContactCta() {
               >
                 <Phone className="h-4 w-4" /> {company.phones[0]}
               </a>
-              <a href={emailHref} className="flex items-center gap-2 hover:text-white">
+              <a href={emailHref(company)} className="flex items-center gap-2 hover:text-white">
                 <Mail className="h-4 w-4" /> {company.email}
               </a>
               <span className="flex items-center gap-2">

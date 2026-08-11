@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, Warehouse } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { company } from "@/data/company";
+import type { SiteSettings } from "@/lib/firebase/types";
 
 const highlights = [
   "Flexible long-term lease frameworks tailored to your operational scale.",
@@ -11,7 +11,13 @@ const highlights = [
   "Transparent buy-back & residual value options at lease end.",
 ];
 
-export function WarehousingHighlight() {
+export function WarehousingHighlight({
+  settings: company,
+  image,
+}: {
+  settings: SiteSettings;
+  image: string;
+}) {
   return (
     <section className="bg-slate-950 py-24">
       <Container className="grid items-center gap-14 lg:grid-cols-2">
@@ -21,9 +27,10 @@ export function WarehousingHighlight() {
         >
           <div className="relative h-full w-full overflow-hidden rounded-3xl shadow-2xl">
             <Image
-              src="https://images.unsplash.com/photo-1553413077-190dd305871c?q=80&w=1600&auto=format&fit=crop"
+              src={image}
               alt="Modern industrial warehouse storage racking aisle"
               fill
+              unoptimized
               className="object-cover transition-transform duration-700 hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />

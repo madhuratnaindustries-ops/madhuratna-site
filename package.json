@@ -11,12 +11,14 @@
   "dependencies": {
     "@hookform/resolvers": "^5.7.1",
     "clsx": "^2.1.1",
+    "firebase": "^12.17.1",
     "framer-motion": "^13.0.0",
     "lucide-react": "^1.30.0",
     "next": "16.3.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-hook-form": "^7.85.0",
+    "resend": "^6.19.0",
     "tailwind-merge": "^3.6.0",
     "zod": "^4.4.3"
   },

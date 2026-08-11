@@ -57,6 +57,7 @@ export function ImageGallery({
               src={src}
               alt={`${alt} — photo ${index + 1}`}
               fill
+              unoptimized
               className="object-cover transition-transform duration-500 group-hover:scale-110"
             />
             <div className="absolute inset-0 flex items-center justify-center bg-slate-950/0 transition-colors group-hover:bg-slate-950/40">
@@ -109,6 +110,7 @@ export function ImageGallery({
                 src={images[activeIndex]}
                 alt={`${alt} — photo ${activeIndex + 1}`}
                 fill
+                unoptimized
                 className="object-contain"
                 sizes="100vw"
                 priority

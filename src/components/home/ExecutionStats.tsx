@@ -3,9 +3,9 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { Counter } from "@/components/ui/Counter";
 import { executionGuarantees } from "@/data/capabilities";
-import { company } from "@/data/company";
+import type { SiteSettings } from "@/lib/firebase/types";
 
-export function ExecutionStats() {
+export function ExecutionStats({ settings: company }: { settings: SiteSettings }) {
   return (
     <section className="bg-white py-24">
       <Container className="grid items-stretch gap-12 lg:grid-cols-[1fr_1.4fr]">

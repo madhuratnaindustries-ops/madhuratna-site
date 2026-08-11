@@ -7,10 +7,11 @@ import { Factory, Menu, Phone, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { navLinks } from "@/data/nav";
-import { company, primaryPhoneHref } from "@/data/company";
+import { primaryPhoneHref } from "@/lib/firebase/settings";
+import type { SiteSettings } from "@/lib/firebase/types";
 import { cn } from "@/lib/utils";
 
-export function Header() {
+export function Header({ settings }: { settings: SiteSettings }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -87,11 +88,11 @@ export function Header() {
             ))}
             <div className="mt-2 flex flex-col gap-3 border-t border-slate-100 pt-4">
               <a
-                href={primaryPhoneHref}
+                href={primaryPhoneHref(settings)}
                 className="flex items-center gap-2 text-sm font-semibold text-slate-700"
               >
                 <Phone className="h-4 w-4" />
-                {company.phones[0]}
+                {settings.phones[0]}
               </a>
               <Button href="/contact" className="w-full">
                 Request a Quote
