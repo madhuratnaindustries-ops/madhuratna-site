@@ -6,9 +6,14 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { ImageGallery } from "@/components/projects/ImageGallery";
-import { getProjectBySlug } from "@/lib/firebase/projects";
+import { getProjectBySlug, getProjectSlugs } from "@/lib/firebase/projects";
 import { getSiteSettings } from "@/lib/firebase/settings";
 import { breadcrumbSchema } from "@/lib/seo/schema";
+
+export async function generateStaticParams() {
+  const slugs = await getProjectSlugs();
+  return slugs.map((slug) => ({ slug }));
+}
 
 export async function generateMetadata({
   params,

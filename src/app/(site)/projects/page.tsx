@@ -32,7 +32,7 @@ export default async function ProjectsPage() {
           ) : (
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((project, index) => (
-                <Reveal key={project.slug} delay={index * 0.08}>
+                <Reveal key={project.slug} delay={index * 0.08} className="h-full">
                   <ProjectCard project={project} />
                 </Reveal>
               ))}
