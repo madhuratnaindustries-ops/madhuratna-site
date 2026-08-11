@@ -1,15 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Loader2, Upload } from "lucide-react";
+import { Loader2, Plus, Trash2, Upload } from "lucide-react";
 import {
   DEFAULT_SETTINGS,
   getSiteSettings,
   updateSiteSettings,
 } from "@/lib/firebase/settings";
 import { getSiteImages, setSiteImage } from "@/lib/firebase/site-images";
-import { SITE_IMAGE_SLOTS, type SiteImageSlot, type SiteSettings } from "@/lib/firebase/types";
+import {
+  SITE_IMAGE_SLOTS,
+  SOCIAL_PLATFORMS,
+  type SiteImageSlot,
+  type SiteSettings,
+  type SocialPlatform,
+} from "@/lib/firebase/types";
 import { compressImageFile } from "@/lib/image";
+import { revalidateSite } from "@/lib/actions/revalidate";
+import { cn } from "@/lib/utils";
 
 const inputClass =
   "w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100";
@@ -55,16 +63,40 @@ export default function SiteSettingsPage() {
           .filter(Boolean)
           .join(", "),
       };
+      const socialLinks = settings.socialLinks.filter((link) => link.url.trim());
       await updateSiteSettings({
         ...settings,
         phones: settings.phones.filter(Boolean),
         address,
+        socialLinks,
       });
-      setSettings((s) => ({ ...s, address }));
+      setSettings((s) => ({ ...s, address, socialLinks }));
       setSaved(true);
+      await revalidateSite();
     } finally {
       setSaving(false);
     }
+  }
+
+  function addSocialLink() {
+    setSettings((s) => ({
+      ...s,
+      socialLinks: [...s.socialLinks, { platform: "instagram", label: "", url: "" }],
+    }));
+  }
+
+  function updateSocialLink(index: number, patch: Partial<SiteSettings["socialLinks"][number]>) {
+    setSettings((s) => ({
+      ...s,
+      socialLinks: s.socialLinks.map((link, i) => (i === index ? { ...link, ...patch } : link)),
+    }));
+  }
+
+  function removeSocialLink(index: number) {
+    setSettings((s) => ({
+      ...s,
+      socialLinks: s.socialLinks.filter((_, i) => i !== index),
+    }));
   }
 
   async function handleImageUpload(
@@ -78,6 +110,7 @@ export default function SiteSettingsPage() {
       const dataUrl = await compressImageFile(file);
       await setSiteImage(slot, dataUrl);
       setImages((prev) => ({ ...prev, [slot]: dataUrl }));
+      await revalidateSite();
     } catch {
       alert("Could not upload that image. Please try a different file.");
     } finally {
@@ -267,6 +300,67 @@ export default function SiteSettingsPage() {
                 className={inputClass}
               />
             </div>
+          </div>
+
+          <div className="border-t border-slate-100 pt-5">
+            <h3 className="font-bold text-slate-900">Social &amp; Business Profiles</h3>
+            <p className="mt-1 text-sm text-slate-500">
+              Shown on the Contact page and in the footer. Leave empty to hide.
+            </p>
+
+            <div className="mt-4 space-y-3">
+              {settings.socialLinks.map((link, index) => (
+                <div key={index} className="flex items-start gap-2">
+                  <select
+                    value={link.platform}
+                    onChange={(e) =>
+                      updateSocialLink(index, {
+                        platform: e.target.value as SocialPlatform,
+                      })
+                    }
+                    className={cn(inputClass, "w-36 shrink-0")}
+                  >
+                    {SOCIAL_PLATFORMS.map((platform) => (
+                      <option key={platform.key} value={platform.key}>
+                        {platform.label}
+                      </option>
+                    ))}
+                  </select>
+                  {link.platform === "other" ? (
+                    <input
+                      value={link.label}
+                      onChange={(e) => updateSocialLink(index, { label: e.target.value })}
+                      placeholder="Label"
+                      className={cn(inputClass, "w-28 shrink-0")}
+                    />
+                  ) : null}
+                  <input
+                    value={link.url}
+                    onChange={(e) => updateSocialLink(index, { url: e.target.value })}
+                    type="url"
+                    placeholder="https://..."
+                    className={cn(inputClass, "flex-1")}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removeSocialLink(index)}
+                    className="mt-2.5 shrink-0 text-slate-400 hover:text-red-600"
+                    aria-label="Remove link"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={addSocialLink}
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-4 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              Add Link
+            </button>
           </div>
 
           <button

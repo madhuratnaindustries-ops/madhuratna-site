@@ -8,12 +8,11 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button";
 import { getSiteImage } from "@/lib/firebase/site-images";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Warehousing Leasing",
   description:
     "Flexible, long-term industrial steel warehouse leasing models from Madhu Ratna Industries, with build-to-suit rentals and buy-back options.",
+  alternates: { canonical: "/warehousing-leasing" },
 };
 
 const leaseHighlights = [

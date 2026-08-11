@@ -11,6 +11,7 @@ import {
 } from "@/lib/firebase/projects";
 import type { ProjectWithImages } from "@/lib/firebase/types";
 import { compressImageFromUrl } from "@/lib/image";
+import { revalidateSite } from "@/lib/actions/revalidate";
 import { demoProjects } from "./seed-data";
 
 export default function AdminProjectsPage() {
@@ -39,6 +40,7 @@ export default function AdminProjectsPage() {
     try {
       await deleteProject(id);
       await refresh();
+      await revalidateSite();
     } finally {
       setDeletingId(null);
     }
@@ -59,11 +61,13 @@ export default function AdminProjectsPage() {
         }
       }
       await refresh();
+      await revalidateSite();
     } catch {
       alert(
         "Seeding failed partway through — this can happen if the demo images couldn't be loaded due to CORS. Projects created so far were kept.",
       );
       await refresh();
+      await revalidateSite();
     } finally {
       setSeeding(false);
       setSeedProgress("");

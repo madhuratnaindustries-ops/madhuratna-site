@@ -17,6 +17,7 @@ import {
 } from "@/lib/firebase/projects";
 import type { ProjectImageRecord, ProjectRecord } from "@/lib/firebase/types";
 import { compressImageFile } from "@/lib/image";
+import { revalidateSite } from "@/lib/actions/revalidate";
 import { ProjectForm } from "../../ProjectForm";
 
 const MAX_GALLERY_IMAGES = 12;
@@ -56,6 +57,7 @@ export default function EditProjectPage({
       throw new Error("Slug already in use");
     }
     await updateProject(id, values);
+    await revalidateSite();
     router.refresh();
     alert("Project details saved.");
   }
@@ -86,6 +88,7 @@ export default function EditProjectPage({
         await addProjectImage(id, dataUrl);
       }
       await refreshImages();
+      await revalidateSite();
     } catch {
       alert("Could not upload one of the selected images. Please try again.");
       await refreshImages();
@@ -102,6 +105,7 @@ export default function EditProjectPage({
     try {
       await deleteProjectImage(id, imageId);
       await refreshImages();
+      await revalidateSite();
     } finally {
       setBusyImageId(null);
     }
@@ -112,6 +116,7 @@ export default function EditProjectPage({
     try {
       await setCoverImage(id, imageId);
       await refreshImages();
+      await revalidateSite();
     } finally {
       setBusyImageId(null);
     }
@@ -122,6 +127,7 @@ export default function EditProjectPage({
     if (!confirm(`Delete "${project.title}"? This cannot be undone.`)) return;
     setDeletingProject(true);
     await deleteProject(id);
+    await revalidateSite();
     router.push("/admin");
   }
 

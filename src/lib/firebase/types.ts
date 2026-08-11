@@ -35,6 +35,21 @@ export type QuotationRecord = {
   createdAt: number;
 };
 
+export const SOCIAL_PLATFORMS = [
+  { key: "instagram", label: "Instagram" },
+  { key: "facebook", label: "Facebook" },
+  { key: "linkedin", label: "LinkedIn" },
+  { key: "other", label: "Other" },
+] as const;
+
+export type SocialPlatform = (typeof SOCIAL_PLATFORMS)[number]["key"];
+
+export type SocialLink = {
+  platform: SocialPlatform;
+  label: string;
+  url: string;
+};
+
 export type SiteSettings = {
   name: string;
   shortName: string;
@@ -54,6 +69,7 @@ export type SiteSettings = {
   };
   warrantyMonths: number;
   deploymentDays: number;
+  socialLinks: SocialLink[];
 };
 
 export const SITE_IMAGE_SLOTS = [

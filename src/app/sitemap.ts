@@ -16,12 +16,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const company = await getSiteSettings();
   const base = `https://${company.domain}`;
   const projects = await getProjects();
-  const projectRoutes = projects.map((project) => `/projects/${project.slug}`);
 
-  return [...routes, ...projectRoutes].map((route) => ({
+  const staticEntries = routes.map((route) => ({
     url: `${base}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
+    changeFrequency: "monthly" as const,
     priority: route === "" ? 1 : 0.7,
   }));
+
+  const projectEntries = projects.map((project) => ({
+    url: `${base}/projects/${project.slug}`,
+    lastModified: new Date(project.updatedAt),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticEntries, ...projectEntries];
 }

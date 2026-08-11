@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import { FileBadge2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { PageHero } from "@/components/layout/PageHero";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { emailHref, getSiteSettings, whatsappHref } from "@/lib/firebase/settings";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
     "Get in touch with Madhu Ratna Industries for PEB, structural fabrication, material supply, or warehousing leasing enquiries in Nagpur, Maharashtra.",
+  alternates: { canonical: "/contact" },
 };
 
 export default async function ContactPage() {
@@ -97,6 +97,11 @@ export default async function ContactPage() {
               <MessageCircle className="h-4 w-4" />
               Chat on WhatsApp
             </a>
+
+            <SocialLinks
+              links={company.socialLinks}
+              className="mt-6"
+            />
           </Reveal>
 
           <Reveal

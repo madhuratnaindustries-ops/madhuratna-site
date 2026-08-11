@@ -9,12 +9,11 @@ import { whyPartner } from "@/data/capabilities";
 import { emailHref, getSiteSettings } from "@/lib/firebase/settings";
 import { getSiteImage } from "@/lib/firebase/site-images";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "About Us",
   description:
     "Learn about Madhu Ratna Industries, a Nagpur-based turnkey PEB, structural fabrication, and industrial warehousing partner.",
+  alternates: { canonical: "/about" },
 };
 
 export default async function AboutPage() {

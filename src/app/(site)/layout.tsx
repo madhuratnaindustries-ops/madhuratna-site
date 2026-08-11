@@ -2,7 +2,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { getSiteSettings } from "@/lib/firebase/settings";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export default async function SiteLayout({
   children,

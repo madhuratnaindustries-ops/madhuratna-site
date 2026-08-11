@@ -7,8 +7,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { ImageGallery } from "@/components/projects/ImageGallery";
 import { getProjectBySlug } from "@/lib/firebase/projects";
-
-export const dynamic = "force-dynamic";
+import { getSiteSettings } from "@/lib/firebase/settings";
+import { breadcrumbSchema } from "@/lib/seo/schema";
 
 export async function generateMetadata({
   params,
@@ -22,6 +22,7 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.summary,
+    alternates: { canonical: `/projects/${slug}` },
   };
 }
 
@@ -31,14 +32,30 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = await getProjectBySlug(slug);
+  const [project, company] = await Promise.all([
+    getProjectBySlug(slug),
+    getSiteSettings(),
+  ]);
 
   if (!project) {
     notFound();
   }
 
+  const breadcrumbs = breadcrumbSchema(
+    [
+      { name: "Home", path: "/" },
+      { name: "Projects", path: "/projects" },
+      { name: project.title, path: `/projects/${slug}` },
+    ],
+    company.domain,
+  );
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
+      />
       <section className="relative overflow-hidden bg-slate-950 py-20 sm:py-24">
         <div
           className="absolute inset-0 opacity-[0.12]"
