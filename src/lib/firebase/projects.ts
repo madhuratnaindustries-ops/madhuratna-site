@@ -37,6 +37,11 @@ async function attachImages(project: ProjectRecord): Promise<ProjectWithImages> 
   };
 }
 
+export async function getProjectSlugs(): Promise<string[]> {
+  const snap = await getDocs(query(projectsCol, orderBy("createdAt", "desc")));
+  return snap.docs.map((d) => (d.data() as ProjectRecord).slug);
+}
+
 export async function getProjects(): Promise<ProjectWithImages[]> {
   const snap = await getDocs(query(projectsCol, orderBy("createdAt", "desc")));
   const projects = snap.docs.map(

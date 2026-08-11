@@ -7,7 +7,7 @@ export function ProjectCard({ project }: { project: ProjectWithImages }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm ring-1 ring-slate-100 transition-all hover:-translate-y-1 hover:shadow-xl"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm ring-1 ring-slate-100 transition-all hover:-translate-y-1 hover:shadow-xl"
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
@@ -30,19 +30,19 @@ export function ProjectCard({ project }: { project: ProjectWithImages }) {
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-lg font-bold text-slate-900 transition-colors group-hover:text-orange-600">
+        <h3 className="line-clamp-2 font-display text-lg font-bold text-slate-900 transition-colors group-hover:text-orange-600">
           {project.title}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
           {project.summary}
         </p>
 
-        <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-4 text-xs font-medium text-slate-500">
-          <span className="flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 text-orange-600" />
-            {project.location}
+        <div className="mt-auto flex items-center gap-4 border-t border-slate-100 pt-4 text-xs font-medium text-slate-500">
+          <span className="flex min-w-0 items-center gap-1.5 truncate">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-orange-600" />
+            <span className="truncate">{project.location}</span>
           </span>
-          <span className="flex items-center gap-1.5">
+          <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
             <CalendarDays className="h-3.5 w-3.5 text-orange-600" />
             {project.year}
           </span>
