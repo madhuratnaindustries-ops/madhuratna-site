@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { CapabilityGrid } from "@/components/home/CapabilityGrid";
 import { PebHighlight } from "@/components/home/PebHighlight";
@@ -11,7 +12,9 @@ import { ContactCta } from "@/components/home/ContactCta";
 import { getSiteSettings } from "@/lib/firebase/settings";
 import { getSiteImages } from "@/lib/firebase/site-images";
 
-export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function Home() {
   const [settings, images] = await Promise.all([

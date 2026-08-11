@@ -25,6 +25,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   },
   warrantyMonths: 36,
   deploymentDays: 90,
+  socialLinks: [],
 };
 
 const settingsDocRef = doc(db, "settings", "site");

@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Capabilities",
   description:
     "Explore Madhu Ratna Industries' core capabilities: PEB & heavy steel sheds, custom metal fabrication, sheeting & insulation supply, and warehousing leasing.",
+  alternates: { canonical: "/capabilities" },
 };
 
 export default function CapabilitiesPage() {

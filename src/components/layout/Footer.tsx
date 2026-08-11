@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Factory, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { navLinks } from "@/data/nav";
 import { emailHref } from "@/lib/firebase/settings";
 import type { SiteSettings } from "@/lib/firebase/types";
@@ -77,6 +78,12 @@ export function Footer({ settings: company }: { settings: SiteSettings }) {
               </a>
             </li>
           </ul>
+
+          <SocialLinks
+            links={company.socialLinks}
+            variant="dark"
+            className="mt-6"
+          />
         </div>
       </Container>
 

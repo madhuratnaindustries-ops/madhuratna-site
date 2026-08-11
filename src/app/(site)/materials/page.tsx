@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Materials & Insulation Supply",
   description:
     "High-tensile Galvalume sheeting, color-coated cladding, Glasswool, XLPE and Rockwool insulation supply from Madhu Ratna Industries.",
+  alternates: { canonical: "/materials" },
 };
 
 const groups = [

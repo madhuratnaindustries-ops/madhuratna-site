@@ -5,12 +5,11 @@ import { PageHero } from "@/components/layout/PageHero";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { getProjects } from "@/lib/firebase/projects";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Projects",
   description:
     "Explore completed PEB, structural fabrication, and warehousing projects delivered by Madhu Ratna Industries across Nagpur and Maharashtra.",
+  alternates: { canonical: "/projects" },
 };
 
 export default async function ProjectsPage() {

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { createProject, isSlugTaken, type ProjectInput } from "@/lib/firebase/projects";
+import { revalidateSite } from "@/lib/actions/revalidate";
 import { ProjectForm } from "../ProjectForm";
 
 export default function NewProjectPage() {
@@ -14,6 +15,7 @@ export default function NewProjectPage() {
       throw new Error("Slug already in use");
     }
     const id = await createProject(values);
+    await revalidateSite();
     router.push(`/admin/${id}/edit`);
   }
 
