@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, Images, MapPin } from "lucide-react";
-import type { Project } from "@/data/projects";
+import type { ProjectWithImages } from "@/lib/firebase/types";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project }: { project: ProjectWithImages }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
@@ -14,6 +14,7 @@ export function ProjectCard({ project }: { project: Project }) {
           src={project.coverImage}
           alt={project.title}
           fill
+          unoptimized
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/0 to-transparent" />

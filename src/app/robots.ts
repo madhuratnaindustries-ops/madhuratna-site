@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
-import { company } from "@/data/company";
+import { getSiteSettings } from "@/lib/firebase/settings";
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const company = await getSiteSettings();
+
   return {
     rules: {
       userAgent: "*",

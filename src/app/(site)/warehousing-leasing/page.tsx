@@ -6,6 +6,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button";
+import { getSiteImage } from "@/lib/firebase/site-images";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Warehousing Leasing",
@@ -20,7 +23,9 @@ const leaseHighlights = [
   "Transparent buy-back and residual value options at lease end.",
 ];
 
-export default function WarehousingLeasingPage() {
+export default async function WarehousingLeasingPage() {
+  const image = await getSiteImage("home-warehousing");
+
   return (
     <>
       <PageHero
@@ -36,9 +41,10 @@ export default function WarehousingLeasingPage() {
             className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl"
           >
             <Image
-              src="https://images.unsplash.com/photo-1780367261654-45395777b560?q=80&w=1600&auto=format&fit=crop"
+              src={image}
               alt="Industrial warehouse loading docks"
               fill
+              unoptimized
               className="object-cover transition-transform duration-700 hover:scale-105"
             />
           </Reveal>

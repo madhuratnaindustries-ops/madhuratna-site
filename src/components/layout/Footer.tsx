@@ -2,9 +2,10 @@ import Link from "next/link";
 import { Factory, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { navLinks } from "@/data/nav";
-import { company, emailHref } from "@/data/company";
+import { emailHref } from "@/lib/firebase/settings";
+import type { SiteSettings } from "@/lib/firebase/types";
 
-export function Footer() {
+export function Footer({ settings: company }: { settings: SiteSettings }) {
   return (
     <footer className="relative overflow-hidden bg-slate-950 text-slate-300">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-500/40 to-transparent" />
@@ -71,7 +72,7 @@ export function Footer() {
             </li>
             <li className="flex gap-3">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
-              <a href={emailHref} className="transition-colors hover:text-orange-400">
+              <a href={emailHref(company)} className="transition-colors hover:text-orange-400">
                 {company.email}
               </a>
             </li>

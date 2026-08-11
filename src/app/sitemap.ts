@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { company } from "@/data/company";
-import { projects } from "@/data/projects";
+import { getSiteSettings } from "@/lib/firebase/settings";
+import { getProjects } from "@/lib/firebase/projects";
 
 const routes = [
   "",
@@ -12,8 +12,10 @@ const routes = [
   "/contact",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const company = await getSiteSettings();
   const base = `https://${company.domain}`;
+  const projects = await getProjects();
   const projectRoutes = projects.map((project) => `/projects/${project.slug}`);
 
   return [...routes, ...projectRoutes].map((route) => ({

@@ -6,7 +6,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/layout/PageHero";
 import { whyPartner } from "@/data/capabilities";
-import { company, emailHref } from "@/data/company";
+import { emailHref, getSiteSettings } from "@/lib/firebase/settings";
+import { getSiteImage } from "@/lib/firebase/site-images";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -14,43 +17,48 @@ export const metadata: Metadata = {
     "Learn about Madhu Ratna Industries, a Nagpur-based turnkey PEB, structural fabrication, and industrial warehousing partner.",
 };
 
-const corporateDetails = [
-  {
-    icon: FileBadge2,
-    label: "GSTIN",
-    value: <p className="mt-1 text-sm text-slate-600">{company.gstin}</p>,
-  },
-  {
-    icon: Phone,
-    label: "Phone Numbers",
-    value: (
-      <p className="mt-1 text-sm text-slate-600">
-        {company.phones.join(" / ")}
-      </p>
-    ),
-  },
-  {
-    icon: Mail,
-    label: "Email Address",
-    value: (
-      <a
-        href={emailHref}
-        className="mt-1 block text-sm text-slate-600 hover:text-orange-600"
-      >
-        {company.email}
-      </a>
-    ),
-  },
-  {
-    icon: MapPin,
-    label: "Principal Address",
-    value: (
-      <p className="mt-1 text-sm text-slate-600">{company.address.full}</p>
-    ),
-  },
-];
+export default async function AboutPage() {
+  const [company, storyImage] = await Promise.all([
+    getSiteSettings(),
+    getSiteImage("about-story"),
+  ]);
 
-export default function AboutPage() {
+  const corporateDetails = [
+    {
+      icon: FileBadge2,
+      label: "GSTIN",
+      value: <p className="mt-1 text-sm text-slate-600">{company.gstin}</p>,
+    },
+    {
+      icon: Phone,
+      label: "Phone Numbers",
+      value: (
+        <p className="mt-1 text-sm text-slate-600">
+          {company.phones.join(" / ")}
+        </p>
+      ),
+    },
+    {
+      icon: Mail,
+      label: "Email Address",
+      value: (
+        <a
+          href={emailHref(company)}
+          className="mt-1 block text-sm text-slate-600 hover:text-orange-600"
+        >
+          {company.email}
+        </a>
+      ),
+    },
+    {
+      icon: MapPin,
+      label: "Principal Address",
+      value: (
+        <p className="mt-1 text-sm text-slate-600">{company.address.full}</p>
+      ),
+    },
+  ];
+
   return (
     <>
       <PageHero
@@ -94,9 +102,10 @@ export default function AboutPage() {
             className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl"
           >
             <Image
-              src="https://plus.unsplash.com/premium_photo-1677172320488-aff30afc0b86?q=80&w=1600&auto=format&fit=crop"
+              src={storyImage}
               alt="Steel fabrication workshop"
               fill
+              unoptimized
               className="object-cover transition-transform duration-700 hover:scale-105"
             />
           </Reveal>

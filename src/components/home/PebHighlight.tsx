@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { pebFeatures } from "@/data/capabilities";
 
-export function PebHighlight() {
+export function PebHighlight({ image }: { image: string }) {
   return (
     <section className="bg-slate-50 py-24">
       <Container className="grid items-center gap-14 lg:grid-cols-2">
@@ -39,9 +39,10 @@ export function PebHighlight() {
           className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl"
         >
           <Image
-            src="https://images.unsplash.com/photo-1758789667762-56175fe4601c?q=80&w=1600&auto=format&fit=crop"
+            src={image}
             alt="Pre-engineered steel building facility"
             fill
+            unoptimized
             className="object-cover transition-transform duration-700 hover:scale-105"
           />
         </Reveal>
