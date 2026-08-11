@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-poppins);
+
+  /* Brand orange, anchored on #e36c08 at the 600 step used across the site. */
+  --color-orange-50: #fef8f3;
+  --color-orange-100: #fcede1;
+  --color-orange-200: #f7d6ba;
+  --color-orange-300: #f2bd90;
+  --color-orange-400: #eb9852;
+  --color-orange-500: #e67e26;
+  --color-orange-600: #e36c08;
+  --color-orange-700: #c15c07;
+  --color-orange-800: #9f4c06;
+  --color-orange-900: #7d3b04;
+  --color-orange-950: #663104;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-brand-radial {
+    background-image: radial-gradient(
+      circle at top right,
+      rgba(227, 108, 8, 0.12),
+      transparent 60%
+    );
+  }
+}
